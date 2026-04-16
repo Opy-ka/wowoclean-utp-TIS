@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>WowoClean: Dasbor Manajemen Pembersihan Kontainer</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#220000",
+                        "primary-container": "#4d0000",
+                        "surface": "#fdf8f8",
+                        "surface-container-low": "#f7f2f2",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#ece7e7",
+                        "surface-container-highest": "#e6e1e1",
+                        "on-surface": "#1c1b1b",
+                        "secondary": "#5e5e5c",
+                        "outline-variant": "#ddc0bb",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "tertiary-container": "#001071",
+                        "inverse-primary": "#ffb4a8"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .heavy-shadow { box-shadow: 0 20px 50px -12px rgba(34, 0, 0, 0.04); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+    <aside class="h-screen w-64 fixed left-0 top-0 bg-[#ECE7E7] dark:bg-[#220000] flex flex-col py-6 pl-4 z-40 hidden md:flex">
+        <div class="mb-10 pl-4">
+            <h1 class="font-black text-[#4D0000] dark:text-white text-2xl tracking-tight">WowoClean</h1>
+            <p class="text-xs uppercase tracking-[0.1em] text-[#4D0000]/60 font-medium">Industrial Clean v2.1</p>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a class="flex items-center px-4 py-3 bg-[#FDF8F8] dark:bg-[#4D0000] text-[#4D0000] dark:text-white rounded-l-lg shadow-sm font-bold" href="#"><span class="material-symbols-outlined mr-3">dashboard</span>Dashboard</a>
+            <a class="flex items-center px-4 py-3 text-[#4D0000]/70 hover:bg-[#FDF8F8]/50 transition-all font-medium" href="#"><span class="material-symbols-outlined mr-3">conveyor_belt</span>Inventory</a>
+        </nav>
+    </aside>
+
+    <main class="md:ml-64 min-h-screen">
+        <header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 backdrop-blur-md bg-[#FDF8F8] z-30">
+            <span class="text-2xl font-black text-[#4D0000] tracking-tight">WowoClean</span>
+            <div class="flex items-center gap-4">
+                <button class="p-2 text-[#4D0000]"><span class="material-symbols-outlined">notifications</span></button>
+                <div class="w-10 h-10 rounded-full bg-gray-200 overflow-hidden border border-outline-variant/30"></div>
+            </div>
+        </header>
+
+        <div class="p-8 space-y-12 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <section class="lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl heavy-shadow border-l-4 border-primary">
+                    <div class="mb-8">
+                        <h2 class="text-3xl font-extrabold text-primary tracking-tight">Input Kontainer Baru</h2>
+                        <p class="text-secondary text-sm font-medium uppercase tracking-widest mt-1">Industrial Logistics Entry System</p>
+                    </div>
+                    <form id="container-form" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-primary/60">ID Kontainer</label>
+                            <input id="container_id" class="w-full bg-surface-container-highest border-none focus:ring-0 focus:bg-white border-l-2 border-transparent focus:border-primary py-3 px-4 rounded-sm font-mono" placeholder="AA00000" type="text" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-primary/60">Nama Klien</label>
+                            <input id="client_name" class="w-full bg-surface-container-highest border-none focus:ring-0 focus:bg-white border-l-2 border-transparent focus:border-primary py-3 px-4 rounded-sm" placeholder="PT. Global Industrial" type="text" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-primary/60">Tipe Limbah</label>
+                            <select id="waste_type" class="w-full bg-surface-container-highest border-none focus:ring-0 focus:bg-white border-l-2 border-transparent focus:border-primary py-3 px-4 rounded-sm">
+                                <option value="Normal">Normal</option>
+                                <option value="Kimia">Kimia (Chemical)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-primary/60">Berat (kg)</label>
+                            <input id="weight_kg" class="w-full bg-surface-container-highest border-none focus:ring-0 focus:bg-white border-l-2 border-transparent focus:border-primary py-3 px-4 rounded-sm" placeholder="0" type="number" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-primary/60">Kondisi Kontainer</label>
+                            <div class="flex bg-surface-container-highest p-1 rounded-sm gap-1">
+                                <button type="button" onclick="setCondition('Bersih')" class="condition-btn flex-1 py-2 text-xs font-bold uppercase rounded-sm transition-all bg-white text-primary shadow-sm">Bersih</button>
+                                <button type="button" onclick="setCondition('Kotor')" class="condition-btn flex-1 py-2 text-xs font-bold uppercase rounded-sm transition-all text-secondary hover:bg-white/50">Kotor</button>
+                            </div>
+                        </div>
+                        <div class="flex items-end">
+                            <button id="submit-btn" class="w-full bg-gradient-to-r from-primary to-primary-container text-white py-3.5 rounded-sm font-bold tracking-wide shadow-lg hover:brightness-110 active:scale-[0.98] transition-all" type="submit">Simpan Kontainer</button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="lg:col-span-4 flex flex-col gap-6">
+                    <div class="bg-primary-container p-8 rounded-xl text-white relative overflow-hidden flex-1 flex flex-col justify-between">
+                        <div class="relative z-10">
+                            <span class="material-symbols-outlined text-4xl mb-4 text-primary-fixed-dim">analytics</span>
+                            <h3 class="text-xs font-bold uppercase tracking-[0.2em] opacity-70">Total Muatan Kontainer</h3>
+                        </div>
+                        <div class="relative z-10 mt-8">
+                            <span id="total-weight" class="text-6xl font-black tracking-tighter">0</span>
+                            <span class="text-xl font-medium opacity-60 ml-2">kg</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="bg-surface-container-low p-6 rounded-xl flex flex-wrap items-end gap-6 border-b-2 border-outline-variant/10">
+                <form id="search-form" class="flex flex-wrap items-end gap-6 w-full">
+                    <div class="flex-1 min-w-[200px] space-y-2">
+                        <label class="block text-[10px] font-black uppercase tracking-widest text-primary/40">Cari</label>
+                        <input id="search_input" class="w-full py-3 px-4 bg-surface border-none rounded-lg text-sm" placeholder="Cari ID atau Klien..." type="text">
+                    </div>
+                    <div class="w-48 space-y-2">
+                        <select id="filter_type" class="w-full py-3 px-4 bg-surface border-none rounded-lg text-sm font-medium">
+                            <option>Semua Tipe</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Kimia">Kimia</option>
+                        </select>
+                    </div>
+                    <div class="w-32 space-y-2">
+                        <input id="filter_min_weight" class="w-full py-3 px-4 bg-surface border-none rounded-lg text-sm" placeholder="Min (kg)" type="number">
+                    </div>
+                    <button type="submit" class="bg-primary text-white font-bold px-8 py-3 rounded-lg text-sm uppercase tracking-wider hover:bg-primary-container">Cari</button>
+                </form>
+            </section>
+
+            <section class="space-y-8">
+                <h2 class="text-2xl font-extrabold text-primary tracking-tight">Inventaris Kontainer</h2>
+                <div id="container-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                    </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
